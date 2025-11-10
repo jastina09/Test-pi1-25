@@ -1,0 +1,209 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удаление товара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .delete-container {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+
+        .delete-header {
+            background: linear-gradient(135deg, #fc5c65 0%, #eb3b5a 100%);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .delete-header h1 {
+            color: white;
+            font-size: 1.8em;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .delete-content {
+            padding: 40px 30px;
+        }
+
+        .product-info {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #fc5c65;
+        }
+
+        .product-info p {
+            color: #555;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .product-info strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .warning-text {
+            background: #fff5f5;
+            border: 2px solid #feb2b2;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 30px;
+            color: #c53030;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #fc5c65 0%, #eb3b5a 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(252, 92, 101, 0.4);
+        }
+
+        .btn-cancel {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .delete-header h1 {
+                font-size: 1.5em;
+            }
+
+            .delete-content {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <div class="delete-header">
+            <div class="warning-icon">⚠️</div>
+            <h1>Вы точно хотите удалить этот товар?</h1>
+        </div>
+
+        <div class="delete-content">
+            {% if product %}
+            <div class="product-info">
+                <p><strong>Товар:</strong> {{ product.product_name }}</p>
+                <p><strong>Цена:</strong> {{ product.price }} сом</p>
+            </div>
+            {% endif %}
+
+            <div class="warning-text">
+                ⚠️ <strong>Внимание!</strong> Это действие необратимо. После удаления восстановить товар будет невозможно.
+            </div>
+
+            <form method="post" style="display: inline; width: 100%;">
+                {% csrf_token %}
+                <div class="button-group">
+                    <button type="submit" class="btn btn-delete">
+                        🗑️ Да, удалить
+                    </button>
+                    <a href="{% url 'product_list' %}" class="btn btn-cancel">
+                        ← Нет, отменить
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

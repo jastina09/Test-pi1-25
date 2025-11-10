@@ -1,0 +1,1 @@
+SECRET_KEY = 'django-insecure-x*fx!bos&mx3=j-$*&99240ilc_*nnue8+!+0)6jao_ye-@^d&'

@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все товары</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            list-style: none;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .badge-new {
+            background: #48bb78;
+            color: white;
+        }
+
+        .badge-used {
+            background: #ed8936;
+            color: white;
+        }
+
+        .product-date {
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .no-image {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .add-product-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1000;
+}
+
+.add-product-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.add-product-btn a {
+    display: block;
+    padding: 18px 35px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.add-product-btn:hover a {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.add-product-btn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .add-product-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .add-product-btn a {
+        padding: 15px 25px;
+        font-size: 1em;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Все товары</h1>
+
+        <ul class="products-grid">
+            {% for i in products %}
+            <li class="product-card">
+                {% if i.image %}
+                <div class="product-image">
+                    <img src="{{ i.image.url }}" alt="{{ i.product_name }}">
+                </div>
+                {% else %}
+                <div class="no-image">
+                    Нет изображения
+                </div>
+                {% endif %}
+
+                <div class="product-info">
+                    <div class="product-name"><a href="{% url 'product_detail' i.pk %}">{{ i.product_name }}</a></div>
+                    <div class="product-price">{{ i.price }} сом</div>
+
+                    {% if i.product_type %}
+                    <span class="product-badge badge-new">Новый</span>
+                    {% else %}
+                    <span class="product-badge badge-used">Б/у</span>
+                    {% endif %}
+
+                    <div class="product-date">📅 Создано: {{ i.created_date|date:"d.m.Y" }}</div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+<button class="add-product-btn">
+    <a href="{% url 'product_create' %}">Добавить Объявление</a>
+</button>
+</body>
+</html>
+
